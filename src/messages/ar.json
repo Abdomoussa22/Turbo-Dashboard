@@ -1,0 +1,204 @@
+{
+  "Home": {
+    "title": "استأجر الفخامة",
+    "subtitle": "انطلق بلا حدود"
+  },
+  "Common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "logout": "تسجيل خروج",
+    "saving": "جارٍ الحفظ..."
+  },
+  "AdminSidebar": {
+    "title": "لوحة الإدارة",
+    "nav": {
+      "cars": "السيارات",
+      "bookings": "الحجوزات",
+      "calendar": "التقويم",
+      "users": "المستخدمين",
+      "settings": "الإعدادات"
+    },
+    "closeAria": "إغلاق القائمة"
+  },
+
+  "AdminTopbar": {
+    "manageSystem": "إدارة النظام",
+    "pages": {
+      "dashboard": "لوحة الإدارة",
+      "cars": "السيارات",
+      "bookings": "الحجوزات",
+      "calendar": "التقويم",
+      "users": "المستخدمين",
+      "settings": "الإعدادات",
+      "menuAria": "القائمة"
+    },
+    "menuAria": "القائمة"
+  },
+
+  "AdminLoginPage": {
+    "title": "تسجيل دخول الإدارة",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signIn": "دخول",
+    "loginFailed": "فشل تسجيل الدخول"
+  },
+
+  "AdminCarsPage": {
+    "title": "السيارات",
+    "subtitle": "إضافة/تعديل/تغيير حالة السيارات",
+    "addCar": "إضافة سيارة",
+    "searchPlaceholder": "بحث...",
+    "deleteConfirm": "هل أنت متأكد أنك تريد حذف هذه السيارة؟",
+    "filters": {
+      "allStatuses": "كل الحالات",
+      "available": "متاحة",
+      "reserved": "محجوزة",
+      "rented": "مؤجرة",
+      "maintenance": "صيانة",
+      "allCategories": "كل الفئات",
+      "allBranches": "كل الفروع"
+    },
+    "labels": {
+      "category": "الفئة",
+      "dayPrice": "سعر اليوم",
+      "monthPrice": "سعر الشهر"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "setAvailable": "متاحة",
+      "setReserved": "محجوزة",
+      "setRented": "مؤجرة",
+      "setMaintenance": "صيانة"
+    }
+  },
+
+  "CarModal": {
+    "addTitle": "إضافة سيارة",
+    "editTitle": "تعديل سيارة",
+    "hint": "املأ البيانات ثم احفظ",
+    "validationFill": "اكمل البيانات المطلوبة",
+    "fields": {
+      "displayName": "اسم العرض",
+      "brand": "الماركة",
+      "model": "الموديل",
+      "year": "السنة",
+      "category": "الفئة",
+      "homeBranch": "الفرع الأساسي",
+      "pricePerDay": "سعر اليوم (SAR)",
+      "pricePerMonth": "سعر الشهر (SAR)",
+      "status": "الحالة",
+      "images": "صور السيارة",
+      "plateNumber": "لوحة السيارة (للأدمن فقط)",
+      "seats": "عدد المقاعد",
+      "transmission": "ناقل الحركة",
+      "color": "اللون",
+      "image": "صورة السيارة"
+    },
+    "transmissionOptions": {
+      "automatic": "أوتوماتيك",
+      "manual": "عادي"
+    },
+    "statusOptions": {
+      "available": "متاحة",
+      "reserved": "محجوزة",
+      "rented": "مؤجرة",
+      "maintenance": "صيانة"
+    }
+  },
+  "CarCard": {
+    "noImage": "لا توجد صورة",
+    "plate": "اللوحة",
+    "plateMissing": "غير مسجلة",
+    "category": "الفئة",
+    "day": "اليوم",
+    "month": "الشهر",
+    "edit": "تعديل",
+    "color": "اللون",
+    "transmission": "القير",
+    "delete": "حذف",
+    "seats": "{count} مقاعد",
+    "transmissionOptions": {
+      "automatic": "أوتوماتيك",
+      "manual": "عادي"
+    },
+    "statuses": {
+      "available": "متاحة",
+      "reserved": "محجوزة",
+      "rented": "مؤجرة",
+      "maintenance": "صيانة"
+    }
+  },
+
+  "StatusPill": {
+    "available": "متاحة",
+    "reserved": "محجوزة",
+    "rented": "مؤجرة",
+    "maintenance": "صيانة"
+  },
+
+  "ThemeToggle": {
+    "aria": "تغيير الثيم",
+    "label": "الثيم"
+  },
+  "LanguageSwitcher": {
+    "aria": "تغيير اللغة",
+    "title": "تغيير اللغة إلى {lang}",
+    "languages": {
+      "ar": "العربية",
+      "en": "English"
+    }
+  },
+  "AdminBookingsPage": {
+    "title": "الحجوزات",
+    "subtitle": "إدارة الحجوزات (تسليم/استلام/إلغاء)",
+    "searchPlaceholder": "بحث باسم العميل أو السيارة...",
+    "noBookings": "لا توجد حجوزات",
+    "filters": {
+      "allStatuses": "كل الحالات",
+      "confirmed": "مؤكد",
+      "active": "نشط",
+      "completed": "مكتمل",
+      "cancelled": "ملغي"
+    },
+    "labels": {
+      "client": "العميل",
+      "phone": "الهاتف",
+      "car": "السيارة",
+      "pickup": "الاستلام",
+      "returnPlanned": "الرجوع المخطط",
+      "returnActual": "الرجوع الفعلي",
+      "status": "الحالة",
+      "odometer": "العداد"
+    },
+    "actions": {
+      "checkout": "تسليم (Check‑out)",
+      "checkin": "استلام (Check‑in)",
+      "cancel": "إلغاء الحجز",
+      "cancelConfirm": "هل أنت متأكد من إلغاء هذا الحجز؟"
+    },
+    "checkout": {
+      "title": "تسليم السيارة",
+      "odometerStart": "عداد البداية (كم)",
+      "confirm": "تأكيد التسليم"
+    },
+    "checkin": {
+      "title": "استلام السيارة",
+      "odometerEnd": "عداد النهاية (كم)",
+      "confirm": "تأكيد الاستلام"
+    }
+  },
+  "AdminCalendarPage": {
+    "title": "التقويم",
+    "subtitle": "جدول الحجوزات حسب السيارات (Timeline)",
+    "prev": "السابق",
+    "next": "التالي",
+    "today": "اليوم",
+    "noCars": "لا توجد سيارات",
+    "range": {
+      "7": "7 أيام",
+      "14": "14 يوم",
+      "30": "30 يوم"
+    }
+  }
+}

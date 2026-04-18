@@ -1,0 +1,19 @@
+{
+  "name": "cars/v31X2I8CULYxor0GwkuC/1776097949089-bmw_740i.jpg",
+  "bucket": "demo",
+  "metageneration": 1,
+  "generation": 1776097949178,
+  "contentType": "image/jpeg",
+  "storageClass": "STANDARD",
+  "contentDisposition": "inline",
+  "downloadTokens": [
+    "6a2b82e9-3a53-40be-a559-9c331b878760"
+  ],
+  "etag": "Jibgjhr2lubZx5HlKZ16e9GsEzI",
+  "customMetadata": {},
+  "timeCreated": "2026-04-13T16:32:29.178Z",
+  "updated": "2026-04-13T16:32:29.178Z",
+  "size": 3645431,
+  "md5Hash": "NET7NoclemZ8P4+tsgpDmw==",
+  "crc32c": "2279367400"
+}

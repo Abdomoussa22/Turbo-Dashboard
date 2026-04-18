@@ -1,0 +1,19 @@
+{
+  "name": "cars/4QWckY2CyRLnGo9ODwZG/1776156789132-mr_g_class.jpg",
+  "bucket": "demo",
+  "metageneration": 1,
+  "generation": 1776156789208,
+  "contentType": "image/jpeg",
+  "storageClass": "STANDARD",
+  "contentDisposition": "inline",
+  "downloadTokens": [
+    "749c78b8-29f8-4c9c-a6a1-7b656ae9a53b"
+  ],
+  "etag": "ACMuGTJWanHQoznWEChzH8KD+zk",
+  "customMetadata": {},
+  "timeCreated": "2026-04-14T08:53:09.209Z",
+  "updated": "2026-04-14T08:53:09.209Z",
+  "size": 2586507,
+  "md5Hash": "nV9Y4KLggKjpBcJ3PrReQQ==",
+  "crc32c": "3424703109"
+}

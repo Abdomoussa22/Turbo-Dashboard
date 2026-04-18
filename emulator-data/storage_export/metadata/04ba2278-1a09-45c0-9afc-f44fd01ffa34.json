@@ -1,0 +1,19 @@
+{
+  "name": "cars/0CehaY8RqjLw6QkFJnvr/1776099987684-MER_A200_E200.jpg",
+  "bucket": "demo",
+  "metageneration": 1,
+  "generation": 1776099987841,
+  "contentType": "image/jpeg",
+  "storageClass": "STANDARD",
+  "contentDisposition": "inline",
+  "downloadTokens": [
+    "a9080a9e-c4a6-4899-99ae-7baa6918629b"
+  ],
+  "etag": "kunYJOeMpO75e192p+g6cXeg4+c",
+  "customMetadata": {},
+  "timeCreated": "2026-04-13T17:06:27.841Z",
+  "updated": "2026-04-13T17:06:27.841Z",
+  "size": 4791363,
+  "md5Hash": "ZcdiR1A3S610ZC1Usuownw==",
+  "crc32c": "1840355351"
+}

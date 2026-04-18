@@ -1,26 +1,425 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 160px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 140px;
   }
 }
 
+:root {
+  /* LIGHT */
+  --bg-main: 210 40% 98%;
+  --bg-surface: 0 0% 100%;
+  --bg-secondary: 210 40% 96.1%;
+
+  --text-primary: 222.2 47.4% 11.2%;
+  --text-secondary: 215 16% 47%;
+  --text-inverted: 0 0% 100%;
+
+  --border-color: 214.3 31.8% 91.4%;
+
+  --brand-yellow: 50 100% 50%; /* #ffe300 */
+  --brand-red: 356 76% 42%; /* #bd1823 */
+}
+
+.dark {
+  /* DARK */
+  --bg-main: 224 71% 4%;
+  --bg-surface: 217 19% 10%;
+  --bg-secondary: 217.2 32.6% 17.5%;
+
+  --text-primary: var(--brand-yellow);
+  --text-secondary: 215 20% 65%;
+  --text-inverted: 222 47% 11%;
+
+  --border-color: 217.2 32.6% 17.5%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--bg-main));
+  color: hsl(var(--text-primary));
+  transition:
+    background-color 300ms ease-in-out,
+    color 300ms ease-in-out;
+}
+
+/* === UI Components (Dark/Light compatible) === */
+
+.ui-card {
+  background: hsl(var(--bg-surface));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 16px;
+}
+
+.ui-input {
+  width: 100%;
+  height: 44px; /* مهم */
+  padding: 0 14px; /* مهم (بدون padding رأسي) */
+  background: hsl(var(--bg-main));
+  color: hsl(var(--text-primary));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.ui-input::placeholder {
+  color: hsl(var(--text-secondary));
+  opacity: 0.7;
+}
+
+.ui-input:focus {
+  border-color: hsl(var(--brand-yellow));
+  box-shadow: 0 0 0 3px hsla(var(--brand-yellow) / 0.15);
+}
+
+/* Select dropdown */
+.ui-input option {
+  background: hsl(var(--bg-surface));
+  color: hsl(var(--text-primary));
+}
+
+/* خلي file input مايتأثرش بالـ height */
+.ui-input[type="file"] {
+  height: auto;
+  padding: 10px 14px;
+}
+
+.ui-input[type="file"]::file-selector-button {
+  background: hsl(var(--brand-yellow));
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-inline-end: 12px;
+  transition: opacity 200ms ease;
+}
+
+.ui-input[type="file"]::file-selector-button:hover {
+  opacity: 0.85;
+}
+
+/* Buttons */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 150ms ease,
+    opacity 200ms ease,
+    background-color 200ms ease;
+}
+
+.ui-btn:active {
+  transform: scale(0.97);
+}
+
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: hsl(var(--brand-yellow));
+  color: #000;
+  box-shadow: 0 4px 16px hsla(var(--brand-yellow) / 0.2);
+}
+
+.ui-btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+.ui-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.ui-btn-outline {
+  background: transparent;
+  color: hsl(var(--text-secondary));
+  border: 1px solid hsl(var(--border-color));
+}
+
+.ui-btn-outline:hover {
+  background: hsla(var(--text-primary) / 0.05);
+  border-color: hsl(var(--text-primary));
+  color: hsl(var(--text-primary));
+}
+
+.ui-btn-danger {
+  background: transparent;
+  color: hsl(var(--brand-red));
+  border: 1px solid hsla(var(--brand-red) / 0.4);
+}
+
+.ui-btn-danger:hover {
+  background: hsla(var(--brand-red) / 0.08);
+}
+
+/* Modal overlay */
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 16px;
+}
+
+/* Modal content (scrollable, max-height) */
+.ui-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: hsl(var(--bg-surface));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 20px;
+  padding: 24px;
+}
+
+/* Text helpers */
+.ui-text-secondary {
+  color: hsl(var(--text-secondary));
+}
+
+.ui-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: hsl(var(--text-secondary));
+}
+
+.ui-btn {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  transition:
+    transform 150ms ease,
+    opacity 200ms ease,
+    background-color 200ms ease;
+}
+
+.ui-btn:active {
+  transform: scale(0.98);
+}
+
+.ui-btn-primary {
+  background: hsl(var(--brand-yellow));
+  color: #000; /* ثابت: أسود */
+  border: 1px solid hsla(var(--text-primary) / 0.18);
+  box-shadow: 0 10px 24px hsla(var(--brand-yellow) / 0.25);
+}
+.ui-btn-primary:hover {
+  filter: brightness(0.97);
+}
+
+/* بدل زر أحمر بنص أبيض -> نخليه Outline أحمر (بدون أبيض في Light) */
+.ui-btn-danger {
+  background: transparent;
+  color: hsl(var(--brand-red));
+  border: 1px solid hsla(var(--brand-red) / 0.55);
+}
+.ui-btn-danger:hover {
+  background: hsla(var(--brand-red) / 0.08);
+  border-color: hsla(var(--brand-red) / 0.8);
+}
+
+.ui-text-secondary {
+  color: hsl(var(--text-secondary));
+}
+/* ===== Admin Shell polish ===== */
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: hsl(var(--bg-surface));
+  border-right: 1px solid hsl(var(--border-color) / 0.6);
+  /* shadow ناعم بدل border قاسي */
+  box-shadow: 10px 0 26px rgba(0, 0, 0, 0.06);
+}
+
+.dark .admin-sidebar {
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.35);
+  border-right-color: hsl(var(--border-color) / 0.8);
+}
+
+.admin-topbar {
+  background: hsl(var(--bg-surface) / 0.9);
+  border-bottom: 1px solid hsl(var(--border-color) / 0.6);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+
+  /* blur CSS مباشر (مش Tailwind @apply) */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .admin-topbar {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  border-bottom-color: hsl(var(--border-color) / 0.8);
+}
+
+/* مساحة محترمة أسفل المحتوى */
+.admin-content {
+  padding-bottom: 48px; /* يمنع الكروت تلزق تحت */
+}
+CSS
+
+/* إخفاء بانر Firebase Emulator */
+p .firebase-emulator-warning {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  position: absolute !important;
+  z-index: -1 !important;
+}
+/* ===== Cars UI polish ===== */
+
+.car-thumb {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border-color));
+  background: hsl(var(--bg-main));
+  height: 160px;
+}
+
+.car-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid hsl(var(--border-color));
+  background: hsla(var(--text-primary) / 0.04);
+  color: hsl(var(--text-secondary));
+}
+
+.dark .ui-chip {
+  background: hsla(0 0% 100% / 0.04);
+}
+
+.admin-content {
+  padding-bottom: 72px; /* زيادة مسافة تحت (أكثر احترافية) */
+}
+/* ===== Admin Calendar (Timeline) ===== */
+
+.calendar-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+}
+
+.calendar-grid {
+  min-width: 100%;
+}
+
+.calendar-row {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid hsl(var(--border-color));
+}
+
+.calendar-row:last-child {
+  border-bottom: none;
+}
+
+.calendar-label {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 5;
+  background: hsl(var(--bg-surface));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.calendar-track {
+  position: relative;
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 14px;
+  background: hsl(var(--bg-main));
+  overflow: hidden;
+}
+
+.calendar-track::before {
+  /* خطوط فصل الأيام */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    hsla(var(--border-color) / 0.6) 1px,
+    transparent 1px
+  );
+  background-size: var(--day-width) 100%;
+  pointer-events: none;
+}
+
+[dir="rtl"] .calendar-track::before {
+  background-image: linear-gradient(
+    to left,
+    hsla(var(--border-color) / 0.6) 1px,
+    transparent 1px
+  );
+}
+
+.calendar-event {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid hsla(0 0% 100% / 0.15);
+  color: #fff;
+  font-size: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.calendar-event-title {
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-event-sub {
+  opacity: 0.9;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
